@@ -3,11 +3,53 @@ import { getDoctors } from './services/doctorServices.js';
 import { createDoctorCard } from './components/doctorCard.js';
 import { filterDoctors } from './services/doctorServices.js';
 import { bookAppointment } from './services/appointmentRecordService.js';
+import { getPatientPrescriptions } from './services/prescriptionServices.js';
 
 
 document.addEventListener("DOMContentLoaded", () => {
   loadDoctorCards();
+  loadPatientPrescriptions();
 });
+
+async function loadPatientPrescriptions() {
+  const prescriptionsDiv = document.getElementById("prescriptionsContent");
+  const token = localStorage.getItem("token");
+
+  if (!prescriptionsDiv) {
+    return;
+  }
+
+  if (!token) {
+    prescriptionsDiv.innerHTML = `<p class="empty-prescriptions">Login to view prescriptions allotted by your doctor.</p>`;
+    return;
+  }
+
+  const prescriptions = await getPatientPrescriptions(token);
+
+  if (!prescriptions.length) {
+    prescriptionsDiv.innerHTML = `<p class="empty-prescriptions">No prescriptions have been allotted yet.</p>`;
+    return;
+  }
+
+  prescriptionsDiv.innerHTML = "";
+
+  prescriptions.forEach(prescription => {
+    const card = document.createElement("article");
+    card.className = "prescription-card";
+
+    card.innerHTML = `
+      <div class="prescription-card-header">
+        <h3>${prescription.medication || "Prescription"}</h3>
+        <span>${prescription.appointmentDate || ""}</span>
+      </div>
+      <p><strong>Doctor:</strong> ${prescription.doctorName || "Doctor"}</p>
+      <p><strong>Dosage:</strong> ${prescription.dosage || "Not specified"}</p>
+      <p><strong>Notes:</strong> ${prescription.doctorNotes || "No notes provided"}</p>
+    `;
+
+    prescriptionsDiv.appendChild(card);
+  });
+}
 
 function loadDoctorCards() {
   getDoctors()

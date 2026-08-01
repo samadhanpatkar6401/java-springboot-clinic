@@ -44,3 +44,26 @@ export async function getPrescription(appointmentId, token) {
     throw error;
   }
 }
+
+export async function getPatientPrescriptions(token) {
+  try {
+    const response = await fetch(`${PRESCRITION_API}/patient/${token}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json"
+      }
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      console.error("Failed to fetch patient prescriptions:", result);
+      return [];
+    }
+
+    return result.prescriptions || [];
+  } catch (error) {
+    console.error("Error :: getPatientPrescriptions ::", error);
+    return [];
+  }
+}
