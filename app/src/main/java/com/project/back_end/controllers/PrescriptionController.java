@@ -69,4 +69,20 @@ public class PrescriptionController {
 
         return ResponseEntity.ok(prescription);
     }
+
+    @GetMapping("/patient/{token}")
+    public ResponseEntity<?> getPatientPrescriptions(@PathVariable String token) {
+
+        ResponseEntity<Map<String, String>> validationResult =
+                commonService.validateToken(token, "patient");
+
+        if (!validationResult.getStatusCode().is2xxSuccessful()) {
+            return validationResult;
+        }
+
+        return ResponseEntity.ok(Map.of(
+                "prescriptions",
+                prescriptionService.getPrescriptionsForPatient(token)
+        ));
+    }
 }

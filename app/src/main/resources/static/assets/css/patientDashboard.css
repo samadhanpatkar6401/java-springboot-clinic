@@ -130,3 +130,64 @@
     width: 90%;
   }
 }
+
+
+/* =========================
+   Patient Prescriptions
+========================= */
+
+.patient-prescriptions-section {
+  width: min(100%, 1100px);
+  margin-bottom: 32px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.patient-prescriptions-section h2,
+.doctor-list-heading {
+  margin-bottom: 20px;
+}
+
+.patient-prescriptions-section span,
+.doctor-list-heading span {
+  color: #A62B1F;
+}
+
+.prescriptions-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.prescription-card {
+  padding: 18px;
+  border-left: 5px solid #A62B1F;
+  border-radius: 12px;
+  background: #ffffff;
+  text-align: left;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+.prescription-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.prescription-card h3 {
+  color: #003e3e;
+  font-size: 20px;
+}
+
+.prescription-card p {
+  margin: 8px 0;
+  color: #333333;
+}
+
+.empty-prescriptions {
+  grid-column: 1 / -1;
+  color: #333333;
+}

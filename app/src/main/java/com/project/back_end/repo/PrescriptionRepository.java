@@ -1,5 +1,6 @@
 package com.project.back_end.repo;
 
+import java.util.Collection;
 import java.util.List;
 
 import org.springframework.data.mongodb.repository.MongoRepository;
@@ -12,4 +13,7 @@ public interface PrescriptionRepository extends MongoRepository<Prescription, St
 
     // Find prescriptions by appointment ID
     List<Prescription> findByAppointmentId(Long appointmentId);
+
+    // Find all prescriptions assigned to a patient's appointments
+    List<Prescription> findByAppointmentIdIn(Collection<Long> appointmentIds);
 }
